@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { LocationFields } from "./location-fields";
+import { AvatarUpload } from "./avatar-upload";
 import locations from "@/data/bangladesh-locations.json";
 
 const bloodGroups = [
@@ -92,6 +93,7 @@ export function RegisterForm() {
         onSubmit={handleSubmit}
         noValidate
       >
+        <AvatarUpload />
         <div className="auth-field">
           <label htmlFor="register-name">Full name *</label>
           <input
@@ -115,18 +117,7 @@ export function RegisterForm() {
           />
         </div>
 
-        <div className="auth-field">
-          <label htmlFor="register-avatar">Avatar image URL</label>
-          <input
-            id="register-avatar"
-            name="avatar"
-            type="url"
-            placeholder="https://example.com/avatar.jpg"
-          />
-          <span className="auth-field-hint">
-            Image upload integration coming next.
-          </span>
-        </div>
+        
 
         <div className="auth-field">
           <label htmlFor="register-blood">Blood group *</label>
@@ -218,3 +209,5 @@ export function RegisterForm() {
     </>
   );
 }
+
+
