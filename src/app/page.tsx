@@ -1,69 +1,179 @@
-import Image from "next/image";
+﻿import Link from "next/link";
+
+function DropIcon({ size = 24 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2.5C12 2.5 4.5 11 4.5 15.3a7.5 7.5 0 0 0 15 0C19.5 11 12 2.5 12 2.5Z" fill="currentColor" />
+      <path d="M8.5 15.5a3.5 3.5 0 0 0 3.5 3.5" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+const steps = [
+  { number: "01", title: "Find a donor", description: "Search for compatible blood donors in your district and upazila." },
+  { number: "02", title: "Connect & confirm", description: "View donation requests and connect with people who need help." },
+  { number: "03", title: "Save a life", description: "Donate blood and become someone's reason to smile again." },
+];
+
+const features = [
+  { number: "01", title: "Find blood, faster", description: "Search registered donors by blood group and location when every moment matters." },
+  { number: "02", title: "A community that cares", description: "Create requests, respond to people in need and make meaningful connections." },
+  { number: "03", title: "Every action matters", description: "Track donation requests and follow your journey as a life-saving donor." },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <div className="announcement">
+        <span className="announcement-dot" />
+        Be someone&apos;s reason to live. Become a blood donor today.
+        <Link href="/register">Join the community <ArrowIcon /></Link>
+      </div>
+
+      <header className="site-header">
+        <nav className="nav container" aria-label="Main navigation">
+          <Link href="/" className="brand">
+            <span className="brand-mark"><DropIcon size={23} /></span>
+            <span>blood<span className="brand-light">bridge</span><small>DONATE. CONNECT. SAVE.</small></span>
+          </Link>
+
+          <div className="nav-links">
+            <Link href="/donation-requests">Find blood</Link>
+            <a href="#how-it-works">How it works</a>
+            <a href="#about">About us</a>
+          </div>
+
+          <div className="nav-actions">
+            <Link href="/login" className="login-link">Log in</Link>
+            <Link href="/register" className="button button-dark button-small">Become a donor <ArrowIcon /></Link>
+          </div>
+        </nav>
+      </header>
+
+      <section className="hero">
+        <div className="hero-grid" />
+        <div className="container hero-inner">
+          <div className="hero-copy">
+            <div className="eyebrow"><span /> A COMMUNITY BUILT ON COMPASSION</div>
+            <h1>One donation.<br />A lifetime of <span>hope.</span></h1>
+            <p className="hero-description">
+              A little of your time can mean everything to someone else.
+              Connect with blood donors, find help and be the difference
+              between waiting and living.
+            </p>
+            <div className="hero-actions">
+              <Link href="/register" className="button button-primary">Become a donor <ArrowIcon /></Link>
+              <Link href="/search-donors" className="button button-outline">Find a blood donor</Link>
+            </div>
+            <div className="hero-note">
+              <span className="avatar-stack"><i>A</i><i>R</i><i>M</i><i>+</i></span>
+              <span><strong>Every donor matters.</strong><br />Your next act of kindness could save a life.</span>
+            </div>
+          </div>
+
+          <div className="hero-art" aria-label="Blood donation illustration">
+            <div className="art-orbit orbit-one" />
+            <div className="art-orbit orbit-two" />
+            <div className="art-circle">
+              <div className="art-drop"><DropIcon size={104} /></div>
+              <div className="art-plus">+</div>
+            </div>
+            <div className="floating-card card-top">
+              <span className="mini-icon"><DropIcon size={18} /></span>
+              <span><strong>Give blood.</strong><small>Give someone another chance.</small></span>
+            </div>
+            <div className="floating-card card-bottom">
+              <span className="pulse-icon">♡</span>
+              <span><strong>Small act. Big impact.</strong><small>Be there when it matters.</small></span>
+            </div>
+            <span className="art-caption">A BRIDGE BETWEEN LIFE & HOPE</span>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="hero-bottom container">
+          <span>MADE FOR PEOPLE. POWERED BY KINDNESS.</span>
+          <span>YOUR COMMUNITY. YOUR IMPACT. <b>♥</b></span>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="impact-strip">
+        <div className="container impact-inner">
+          <div className="impact-intro"><span>WHY IT MATTERS</span><strong>One community.<br />Countless possibilities.</strong></div>
+          <div className="impact-item"><strong>8</strong><span>Blood groups<br />to find and connect</span></div>
+          <div className="impact-item"><strong>64</strong><span>Districts<br />across Bangladesh</span></div>
+          <div className="impact-item"><strong>1</strong><span>Shared mission<br />to save lives</span></div>
+        </div>
+      </section>
+
+      <section className="section container" id="about">
+        <div className="section-heading">
+          <div><span className="eyebrow">MORE THAN A DONATION</span><h2>Make kindness<br />a <span>connection.</span></h2></div>
+          <p>Finding blood should not feel impossible. BloodBridge brings donors and people in need closer through a simple, accessible and caring community.</p>
+        </div>
+        <div className="feature-grid">
+          {features.map((feature) => (
+            <article className="feature-card" key={feature.number}>
+              <span className="feature-number">{feature.number}</span>
+              <div className="feature-symbol"><DropIcon size={27} /></div>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+              <Link href="/search-donors" aria-label={`Explore ${feature.title}`}><ArrowIcon /></Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="how-section" id="how-it-works">
+        <div className="container">
+          <div className="how-heading">
+            <span className="eyebrow">SIMPLE STEPS. MEANINGFUL CHANGE.</span>
+            <h2>Helping someone can<br />start with <span>three steps.</span></h2>
+          </div>
+          <div className="steps-grid">
+            {steps.map((step) => (
+              <article className="step-card" key={step.number}>
+                <span>{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="cta-section container">
+        <div className="cta-content">
+          <span className="eyebrow">THE WORLD NEEDS MORE PEOPLE LIKE YOU</span>
+          <h2>Be the reason<br />someone gets <span>tomorrow.</span></h2>
+          <p>You don&apos;t need a special reason to help someone. Just a willing heart.</p>
+          <Link href="/register" className="button button-light">Join BloodBridge <ArrowIcon /></Link>
+        </div>
+        <div className="cta-art"><DropIcon size={190} /><span>GIVE<br />HOPE.</span></div>
+      </section>
+
+      <footer className="footer">
+        <div className="container footer-main">
+          <div>
+            <Link href="/" className="brand footer-brand">
+              <span className="brand-mark"><DropIcon size={23} /></span>
+              <span>blood<span className="brand-light">bridge</span><small>DONATE. CONNECT. SAVE.</small></span>
+            </Link>
+            <p>A little kindness can travel a long way.<br />Together, we can make every drop count.</p>
+          </div>
+          <div className="footer-links"><strong>EXPLORE</strong><Link href="/donation-requests">Donation requests</Link><Link href="/search-donors">Find donors</Link><a href="#how-it-works">How it works</a></div>
+          <div className="footer-links"><strong>YOUR ACCOUNT</strong><Link href="/register">Become a donor</Link><Link href="/login">Log in</Link><Link href="/dashboard">Dashboard</Link></div>
+          <div className="footer-links"><strong>GET IN TOUCH</strong><a href="mailto:hello@bloodbridge.example">Contact us</a><span>Bangladesh</span></div>
+        </div>
+        <div className="container footer-bottom"><span>© 2026 BloodBridge. Built with care.</span><span>EVERY DROP COUNTS. <b>♥</b></span></div>
+      </footer>
+    </main>
   );
 }
+
