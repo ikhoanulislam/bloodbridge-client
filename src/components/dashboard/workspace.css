@@ -32,3 +32,5 @@
 .bb-avatar-editor{display:grid;gap:12px;padding:18px;border:1px solid #e7e0dc;border-radius:11px;background:#fbf9f6}.bb-avatar-editor>.bb-primary{justify-self:start}.bb-avatar{overflow:hidden}
 
 .bb-profile-fields{border:0;padding:0;margin:0;min-width:0}.bb-profile-fields:disabled input,.bb-profile-fields:disabled select{opacity:1;background:#f8f6f3;color:#554c48;cursor:default}.bb-row-actions .bb-table-link{padding:5px 8px;font-size:12px;border:1px solid #e0d7d3;border-radius:7px}.bb-table-wrap .bb-account{gap:8px}
+.bb-request-dialog{width:min(440px,calc(100% - 32px));margin:auto;max-height:90vh;overflow:auto;color:inherit;}
+.bb-request-dialog::backdrop{background:rgba(10,15,25,.65);backdrop-filter:blur(4px);}

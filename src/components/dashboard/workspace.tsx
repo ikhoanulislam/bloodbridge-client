@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { apiRequest, ApiError } from "@/lib/api-client";
 import { signOut } from "@/lib/auth-client";
 import locations from "@/data/bangladesh-locations.json";
@@ -15,7 +15,7 @@ import { SpotlightSettings } from "@/components/community/spotlight-settings";
 
 type Role = "donor" | "volunteer" | "admin";
 type Status = "pending" | "inprogress" | "done" | "canceled";
-type View = "overview" | "profile" | "create" | "mine" | "manage" | "users" | "contact";
+type View = "overview" | "profile" | "create" | "mine" | "manage" | "users" | "contact" | "edit";
 type User = { id: string; name: string; email: string; role: Role; status: "active" | "blocked"; image?: string | null; bloodGroup: string; division: string; district: string; upazila: string };
 type Fields = { recipientName: string; bloodGroup: string; division: string; district: string; upazila: string; hospitalName: string; fullAddress: string; donationDate: string; donationTime: string; requestMessage: string };
 type Donation = Fields & { id: string; requesterName: string; requesterEmail?: string; requesterId: string; status: Status; donorName?: string; donorEmail?: string };
@@ -92,24 +92,38 @@ function Profile({user,onSaved}:{user:User;onSaved:()=>Promise<void>}){
     {editing&&<div className="bb-actions"><button className="bb-primary" type="submit" disabled={busy}>{busy?"Saving…":"Save profile"}</button><button type="button" disabled={busy} onClick={()=>{setValue(values());setEditing(false);setError("");}}>Cancel</button></div>}
   </form>;
 }
+function RequestConfirmation({kind,onCancel,onConfirm}:{kind:"delete"|"done"|"canceled";onCancel:()=>void;onConfirm:()=>void}){
+  const ref=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{const d=ref.current;if(d&&!d.open)d.showModal();return()=>{if(d?.open)d.close();};},[]);
+  return <dialog ref={ref} className="bb-panel bb-request-dialog" aria-labelledby="bb-confirm-title" onCancel={e=>{e.preventDefault();onCancel();}}><h2 id="bb-confirm-title">{kind==="delete"?"Delete donation request?":kind==="done"?"Complete donation?":"Cancel donation?"}</h2><p>{kind==="delete"?"This action permanently removes the request.":"Confirm the status change before continuing."}</p><div className="bb-actions"><button type="button" autoFocus onClick={onCancel}>Go back</button><button type="button" className={kind==="delete"?"bb-danger":"bb-primary"} onClick={onConfirm}>Confirm</button></div></dialog>;
+}
+function EditRequest({id,user}:{id:string;user:User}){
+  const router=useRouter();
+  const [item,setItem]=useState<Donation|null>(null),[error,setError]=useState("");
+  const back=user.role==="admin"?"/dashboard/all-blood-donation-request":"/dashboard/my-donation-requests";
+  useEffect(()=>{const c=new AbortController();apiRequest<{item:Donation}>("/api/requests/"+encodeURIComponent(id),{signal:c.signal}).then(r=>{if(!c.signal.aborted)setItem(r.item);}).catch(e=>{if(!c.signal.aborted)setError(message(e));});return()=>c.abort();},[id]);
+  if(error)return <p role="alert" className="bb-error">{error}</p>;
+  if(!item)return <p role="status">Loading request…</p>;
+  if((user.role!=="admin"&&item.requesterId!==user.id)||item.status!=="pending")return <div className="bb-panel"><p>Only authorized pending requests can be edited.</p><Link href={back}>Go back</Link></div>;
+  return <RequestForm initial={item} requester={{name:item.requesterName,email:item.requesterEmail??""}} onCancel={()=>router.push(back)} onSave={async v=>{await apiRequest("/api/requests/"+encodeURIComponent(id),json("PATCH",v));router.push(back);}}/>;
+}
 function Requests({user,mode,compact=false}:{user:User;mode:"mine"|"manage";compact?:boolean}){
-  const [data,setData]=useState<PageData<Donation>|null>(null),[page,setPage]=useState(1),[filter,setFilter]=useState("all"),[loading,setLoading]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false),[editing,setEditing]=useState<Donation|null>(null),[detail,setDetail]=useState<Donation|null>(null),[revision,refresh]=useState(0);
+  const [data,setData]=useState<PageData<Donation>|null>(null),[page,setPage]=useState(1),[filter,setFilter]=useState("all"),[loading,setLoading]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false),[confirmation,setConfirmation]=useState<{request:Donation;kind:"delete"|"done"|"canceled"}|null>(null),[revision,refresh]=useState(0);
   const requestKey=JSON.stringify([mode,page,filter,revision,compact]);
   const [previousRequestKey,setPreviousRequestKey]=useState(JSON.stringify([mode,page,filter,revision,compact]));
   if(previousRequestKey!==requestKey){setPreviousRequestKey(requestKey);setLoading(true);setError("");setData(null);}
   useEffect(()=>{const c=new AbortController();apiRequest<PageData<Donation>>("/api/requests/"+mode+"?page="+page+"&limit="+(compact?3:10)+"&status="+filter,{signal:c.signal}).then(v=>{if(!c.signal.aborted)setData(v);}).catch(e=>{if(!c.signal.aborted)setError(message(e));}).finally(()=>{if(!c.signal.aborted)setLoading(false);});return()=>c.abort();},[mode,page,filter,revision,compact]);
   async function action(r:Donation,kind:"delete"|"done"|"canceled"){
-    if(!window.confirm(kind==="delete"?"Permanently delete this request?":kind==="done"?"Confirm this donation is completed?":"Cancel this request?"))return;
+    setConfirmation(null);
     setBusy(true);setError("");setNotice("");
-    try{await apiRequest("/api/requests/"+r.id+(kind==="delete"?"":"/status"),kind==="delete"?{method:"DELETE"}:json("PATCH",{status:kind}));setNotice("Request updated.");setDetail(null);setPage(1);refresh(n=>n+1);}catch(e){setError(message(e));}finally{setBusy(false);}
+    try{await apiRequest("/api/requests/"+r.id+(kind==="delete"?"":"/status"),kind==="delete"?{method:"DELETE"}:json("PATCH",{status:kind}));setNotice("Request updated.");setPage(1);refresh(n=>n+1);}catch(e){setError(message(e));}finally{setBusy(false);}
   }
   if(compact&&mode==="mine"&&data&&!data.items.length&&!loading&&!error)return null;
-  if(editing)return <RequestForm key={editing.id} initial={editing} requester={{name:editing.requesterName,email:editing.requesterEmail??""}} onCancel={()=>setEditing(null)} onSave={async v=>{await apiRequest("/api/requests/"+editing.id,json("PATCH",v));setEditing(null);setNotice("Request saved.");refresh(n=>n+1);}}/>;
   return <section className="bb-panel">
     <div className="bb-section-head"><div><h2>{compact?"Recent requests":mode==="mine"?"My donation requests":"All donation requests"}</h2><p className="bb-muted">{data?.total??0} matching requests</p></div>{compact?<Link href={mode==="mine"?"/dashboard/my-donation-requests":"/dashboard/all-blood-donation-requests"}>View all →</Link>:<select aria-label="Filter by status" value={filter} onChange={e=>{setFilter(e.target.value);setPage(1);}}><option value="all">All statuses</option>{Object.entries(statusNames).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>}</div>
     {error&&<p role="alert" className="bb-error">{error}</p>}{notice&&<p role="status" className="bb-success">{notice}</p>}
-    {loading?<p className="bb-muted">Loading requests…</p>:data?.items.length?<div className="bb-table-wrap" tabIndex={0} role="region" aria-label="Scrollable dashboard table"><table><thead><tr><th>Recipient</th><th>Blood</th><th>Location</th><th>Date / time</th><th>Status</th><th>Actions</th></tr></thead><tbody>{data.items.map(r=><tr key={r.id}><td><strong>{r.recipientName}</strong><small>{r.hospitalName}</small></td><td><span className="bb-blood">{r.bloodGroup}</span></td><td>{r.district}, {r.upazila}</td><td>{r.donationDate}<small>{r.donationTime}</small></td><td><StatusPill status={r.status}/>{r.status==="inprogress"&&r.donorName&&<><small>Donor: {r.donorName}</small>{r.donorEmail&&<small>{r.donorEmail}</small>}</>}</td><td><div className="bb-row-actions"><Link className="bb-table-link" href={"/donation-requests/"+r.id}>View</Link>{(!compact||mode==="mine")&&<>{(user.role==="admin"||mode==="mine")&&r.status==="pending"&&<button disabled={busy} onClick={()=>{setDetail(null);setEditing(r);}}>Edit</button>}{r.status==="inprogress"&&<button disabled={busy} onClick={()=>void action(r,"done")}>Done</button>}{(r.status==="pending"||r.status==="inprogress")&&<button disabled={busy} onClick={()=>void action(r,"canceled")}>Cancel</button>}{(user.role==="admin"||(mode==="mine"&&(r.status==="pending"||r.status==="canceled")))&&<button className="bb-danger" disabled={busy} onClick={()=>void action(r,"delete")}>Delete</button>}</>}</div></td></tr>)}</tbody></table></div>:!error&&<div className="bb-empty"><span>♡</span><h3>No requests yet</h3><p>{mode==="mine"?"Your donation requests will appear here.":"There are no matching requests."}</p>{mode==="mine"&&<Link className="bb-primary" href="/dashboard/create-donation-request">Create a request</Link>}</div>}
-    {detail&&<div className="bb-detail"><div className="bb-section-head"><h3>{detail.recipientName}</h3><button onClick={()=>setDetail(null)}>Close</button></div><p>{detail.hospitalName} · {detail.fullAddress}</p><p>{detail.requestMessage}</p>{detail.donorName&&<p>Assigned donor: {detail.donorName}</p>}</div>}
+    {loading?<p className="bb-muted">Loading requests…</p>:data?.items.length?<div className="bb-table-wrap" tabIndex={0} role="region" aria-label="Scrollable dashboard table"><table><thead><tr><th>Recipient</th><th>Blood</th><th>Location</th><th>Date / time</th><th>Status</th><th>Actions</th></tr></thead><tbody>{data.items.map(r=><tr key={r.id}><td><strong>{r.recipientName}</strong><small>{r.hospitalName}</small></td><td><span className="bb-blood">{r.bloodGroup}</span></td><td>{r.district}, {r.upazila}</td><td>{r.donationDate}<small>{r.donationTime}</small></td><td><StatusPill status={r.status}/>{r.status==="inprogress"&&r.donorName&&<><small>Donor: {r.donorName}</small>{r.donorEmail&&<small>{r.donorEmail}</small>}</>}</td><td><div className="bb-row-actions"><Link className="bb-table-link" href={"/donation-requests/"+r.id}>View</Link>{(!compact||mode==="mine")&&<>{(user.role==="admin"||mode==="mine")&&r.status==="pending"&&<Link className="bb-table-link" href={"/dashboard/edit-donation-request/"+r.id}>Edit</Link>}{r.status==="inprogress"&&<button disabled={busy} onClick={()=>setConfirmation({request:r,kind:"done"})}>Done</button>}{r.status==="inprogress"&&<button disabled={busy} onClick={()=>setConfirmation({request:r,kind:"canceled"})}>Cancel</button>}{(user.role==="admin"||(mode==="mine"&&(r.status==="pending"||r.status==="canceled")))&&<button className="bb-danger" disabled={busy} onClick={()=>setConfirmation({request:r,kind:"delete"})}>Delete</button>}</>}</div></td></tr>)}</tbody></table></div>:!error&&<div className="bb-empty"><span>♡</span><h3>No requests yet</h3><p>{mode==="mine"?"Your donation requests will appear here.":"There are no matching requests."}</p>{mode==="mine"&&<Link className="bb-primary" href="/dashboard/create-donation-request">Create a request</Link>}</div>}
+    {confirmation&&<RequestConfirmation kind={confirmation.kind} onCancel={()=>setConfirmation(null)} onConfirm={()=>void action(confirmation.request,confirmation.kind)}/>}
     {!compact&&data&&<Pagination page={page} pages={data.pages} onChange={setPage}/>}
   </section>;
 }
@@ -125,7 +139,7 @@ function Users({user}:{user:User}){
 function Overview({user}:{user:User}){
   return <><PremiumOverview user={user}/><Requests user={user} mode={user.role==="donor"?"mine":"manage"} compact/></>;
 }
-export default function Workspace({view}:{view:View}){
+export default function Workspace({view,requestId}:{view:View;requestId?:string}){
   const router=useRouter();
   const [user,setUser]=useState<User|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[busy,setBusy]=useState(false),[menu,setMenu]=useState(false);
   const load=useCallback(async(signal?:AbortSignal)=>{const r=await apiRequest<UserResponse>("/api/profile",{signal});if(!signal?.aborted)setUser(r.user);},[]);
@@ -133,12 +147,13 @@ export default function Workspace({view}:{view:View}){
   async function logout(){setBusy(true);setError("");try{const r=await signOut();if(r.error)throw new Error("Unable to sign out.");setUser(null);router.replace("/login");router.refresh();}catch(e){setError(message(e));}finally{setBusy(false);}}
   if(loading)return <div className="bb-loading" role="status"><i/> Verifying your account…</div>;
   if(!user)return <main className="bb-loading"><p role="alert">{error||"Please sign in to continue."}</p><Link href="/login">Return to sign in</Link></main>;
-  const allowed=links.filter(l=>l.roles.includes(user.role));const current=allowed.find(l=>l.view===view);
+  const allowed=links.filter(l=>l.roles.includes(user.role));const current=view==="edit"&&user.role!=="volunteer"?{label:"Edit donation request"}:allowed.find(l=>l.view===view);
   return <div className="bb-workspace bb-premium-workspace"><aside id="bb-dashboard-navigation" className={"bb-sidebar"+(menu?" bb-menu-open":"")}><Link className="bb-brand" href="/"><span>♥</span>blood<b>bridge</b></Link><button className="bb-p7-close-nav" type="button" onClick={()=>setMenu(false)}>Close menu</button><nav aria-label="Dashboard navigation">{allowed.map(l=><Link key={l.view} className={l.view===view?"bb-active":""} aria-current={l.view===view?"page":undefined} href={l.href} onClick={()=>setMenu(false)}><i>{l.symbol}</i>{l.label}</Link>)}<Link href="/funding"><i>$</i>Funding</Link><Link href="/funding/history"><i>☷</i>Funding history</Link></nav><div className="bb-side-bottom"><Link href="/">← Home</Link><button disabled={busy} onClick={()=>void logout()}>{busy?"Signing out…":"Sign out"}</button></div></aside>
     <div className="bb-main"><header className="bb-top"><div><button className="bb-menu-button" onClick={()=>setMenu(p=>!p)} aria-expanded={menu} aria-controls="bb-dashboard-navigation" aria-label="Toggle navigation">☰</button><span>Dashboard / {current?.label??"Restricted"}</span></div><Link href="/dashboard/profile" className="bb-account"><AccountAvatar key={user.image??user.id} name={user.name} image={user.image}/><div><strong>{user.name}</strong><small>{user.role}</small></div></Link></header>
       <main className="bb-content">{error&&<p className="bb-error" role="alert">{error}</p>}{!current?<div className="bb-panel"><h1>Access restricted</h1><p>Your account does not have permission to access this page.</p><Link href="/dashboard">Back to dashboard</Link></div>:<><div className="bb-page-title"><h1>{view==="overview"?"Dashboard":current.label}</h1></div>{view==="overview"&&<Overview user={user}/>}
       {view==="profile"&&<><Profile user={user} onSaved={()=>load()}/>{user.role==="donor"&&<SpotlightSettings key={user.id}/>}</>}
       {view==="create"&&<RequestForm initial={blank} requester={user} onSave={async v=>{await apiRequest("/api/requests",json("POST",v));router.push("/dashboard/my-donation-requests");}}/>}
+      {view==="edit"&&requestId&&<EditRequest key={requestId} id={requestId} user={user}/>}
       {view==="mine"&&<Requests user={user} mode="mine"/>}
       {view==="manage"&&<Requests user={user} mode="manage"/>}
       {view==="users"&&<Users user={user}/>} {view==="contact"&&<ContactInbox/>}</>}</main></div></div>;
