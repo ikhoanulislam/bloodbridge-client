@@ -3,6 +3,10 @@ import { ContactSection } from "@/components/layout/contact-section";
 import { NavbarLinks } from "@/components/layout/navbar-links";
 import { NavbarActions } from "@/components/layout/navbar-actions";
 import Link from "next/link";
+import { LiveImpact } from "@/components/community/live-impact";
+import Image from "next/image";
+import "./phase-two.css";
+import "./community-gallery.css";
 
 function DropIcon({ size = 24 }: { size?: number }) {
   return (
@@ -91,6 +95,11 @@ export default function Home() {
               <span className="pulse-icon">♡</span>
               <span><strong>Small act. Big impact.</strong><small>Be there when it matters.</small></span>
             </div>
+            <div className="bb-ecg" aria-hidden="true">
+  <svg width="250" height="52" viewBox="0 0 250 52" fill="none">
+    <path d="M0 30H44L53 23L61 30H86L94 36L105 8L116 44L127 22L135 30H171L180 24L189 30H250" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+</div>
             <span className="art-caption">A BRIDGE BETWEEN LIFE & HOPE</span>
           </div>
         </div>
@@ -108,6 +117,25 @@ export default function Home() {
           <div className="impact-item"><strong>1</strong><span>Shared mission<br />to save lives</span></div>
         </div>
       </section>
+
+      <section className="bb-blood-section" aria-labelledby="bb-blood-title">
+  <div className="container">
+    <div className="bb-blood-heading">
+      <div><h2 id="bb-blood-title">Find your blood group.</h2><p>Choose a group, then select your location to find registered donors.</p></div>
+      <Link href="/search-donors" className="button button-outline">Search all groups <ArrowIcon /></Link>
+    </div>
+    <div className="bb-blood-grid">
+      {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((group) => (
+        <Link key={group} href={"/search-donors?bloodGroup=" + encodeURIComponent(group)} className="bb-blood-card" aria-label={"Find " + group + " blood donors"}>
+          <span className="bb-group-icon"><DropIcon size={22} /></span>
+          <strong>{group}</strong>
+          <span className="bb-group-action">Find donors <ArrowIcon /></span>
+        </Link>
+      ))}
+    </div>
+  </div>
+</section>
+      <LiveImpact />
 
       <section className="section container" id="about">
         <div className="section-heading">
@@ -145,6 +173,52 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="bb-story-section container" aria-labelledby="bb-story-title">
+  <div className="bb-story-photo">
+    <Image src="/bloodbridge-donor-story.webp" width={1200} height={800} alt="Illustrative photograph of a volunteer talking with a healthcare worker in a community clinic" sizes="(max-width: 760px) 92vw, 48vw" />
+    <span className="bb-story-caption">Illustrative image</span>
+  </div>
+  <div className="bb-story-copy">
+    <h2 id="bb-story-title">Real kindness starts with a conversation.</h2>
+    <p>BloodBridge connects people who want to help with people seeking blood. Explore requests and coordinate your next step with the hospital or blood bank.</p>
+    <Link href="/donation-requests" className="button button-primary">View donation requests <ArrowIcon /></Link>
+  </div>
+</section>
+      <section className="bb-community-gallery" aria-labelledby="bb-community-title">
+  <div className="container">
+    <div className="bb-community-heading">
+      <div>
+        <h2 id="bb-community-title">Together, we make every drop count.</h2>
+        <p>Explore ways to connect with the BloodBridge community.</p>
+      </div>
+      <Image className="bb-community-sticker" src="/bloodbridge-hope-sticker.webp" width={300} height={300} alt="" aria-hidden="true" sizes="(max-width: 620px) 90px, 150px" />
+    </div>
+    <div className="bb-community-grid">
+      <article className="bb-community-card">
+        <div className="bb-community-img">
+          <Image src="/bloodbridge-student-volunteers.webp" width={1200} height={800} alt="Illustrative photograph of Bangladeshi student volunteers gathering outdoors" sizes="(max-width: 640px) 94vw, 46vw" />
+          <span>Illustrative image</span>
+        </div>
+        <div className="bb-community-card-copy">
+          <h3>Build a caring community.</h3>
+          <p>Become part of a network of registered blood donors.</p>
+          <Link href="/register" className="button button-outline">Join as a donor <ArrowIcon /></Link>
+        </div>
+      </article>
+      <article className="bb-community-card">
+        <div className="bb-community-img">
+          <Image src="/bloodbridge-community-desk.webp" width={1200} height={800} alt="Illustrative photograph of volunteers welcoming a visitor at a community desk" sizes="(max-width: 640px) 94vw, 46vw" />
+          <span>Illustrative image</span>
+        </div>
+        <div className="bb-community-card-copy">
+          <h3>Connect with people who need help.</h3>
+          <p>Explore blood requests and find opportunities to support others.</p>
+          <Link href="/donation-requests" className="button button-outline">Explore requests <ArrowIcon /></Link>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
       <section className="cta-section container">
         <div className="cta-content">
           <span className="eyebrow">THE WORLD NEEDS MORE PEOPLE LIKE YOU</span>

@@ -1,0 +1,54 @@
+/* Phase 2: functional blood-group shortcuts and focused motion. */
+.bb-blood-section {
+  padding: clamp(54px, 7vw, 88px) 0;
+  background: radial-gradient(ellipse at 5% 15%, #fff0e8, transparent 52%), #fff;
+}
+.bb-blood-heading { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 18px; margin-bottom: 28px; }
+.bb-blood-heading h2, .bb-story-copy h2 { color: #2b2035; font-size: clamp(32px, 4.5vw, 49px); line-height: 1.1; font-weight: 750; letter-spacing: -.045em; margin: 0; }
+.bb-blood-heading p, .bb-story-copy p { color: #5e5260; font-size: 15px; line-height: 1.75; margin-top: 12px; max-width: 530px; }
+.bb-blood-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.bb-blood-card {
+  --group-ink: #ac1743; --group-tint: #fff1f5; --group-edge: #f3c8d7;
+  min-width: 0; min-height: 145px; padding: 18px;
+  display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
+  border: 1px solid var(--group-edge); border-radius: 18px;
+  background: linear-gradient(140deg,var(--group-tint),white 78%);
+  color: var(--group-ink); box-shadow: 0 7px 18px #48183a09;
+  transition: box-shadow .22s, transform .22s;
+}
+.bb-blood-card:nth-child(4n+2) { --group-ink:#08776e; --group-tint:#e6f9f3; --group-edge:#bae8db; }
+.bb-blood-card:nth-child(4n+3) { --group-ink:#6541aa; --group-tint:#f2ebff; --group-edge:#dacaf3; }
+.bb-blood-card:nth-child(4n+4) { --group-ink:#a34324; --group-tint:#fff1e4; --group-edge:#f1d1bb; }
+.bb-blood-card strong { font-size: 30px; line-height: 1; letter-spacing: -.035em; }
+.bb-group-icon { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; background: white; border: 1px solid var(--group-edge); }
+.bb-group-action { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; margin-top: auto; }
+.bb-group-action svg { width: 15px; transition: translate .2s; }
+.bb-blood-card:focus-visible, .bb-blood-heading a:focus-visible { outline: 3px solid #b52050; outline-offset: 3px; }
+@media(hover:hover) {
+  .bb-blood-card:hover { transform: translateY(-5px); box-shadow: 0 14px 25px #48183a19; }
+  .bb-blood-card:hover .bb-group-action svg { translate: 4px 0; }
+}
+.hero-art .art-circle { transform: perspective(850px) rotateX(var(--bb-tilt-x,0deg)) rotateY(var(--bb-tilt-y,0deg)); transition: transform .22s ease-out; }
+.bb-ecg { position: absolute; bottom: 17px; left: 50%; width: min(250px, 64%); translate: -50% 0; color: #b51c46; opacity: .65; z-index: 1; pointer-events: none; }
+.hero-art .art-caption { bottom: -3px; }
+.bb-ecg svg { width: 100%; height: auto; overflow: visible; }
+.bb-ecg path { stroke-dasharray: 400; stroke-dashoffset: 0; animation: bb-ecg-draw 2.1s .4s ease-in-out 2 backwards; }
+@keyframes bb-ecg-draw { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+.bb-story-section { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:clamp(25px,6vw,75px); align-items:center; padding-block:clamp(55px,8vw,95px); }
+.bb-story-photo { position:relative; border-radius:24px; overflow:hidden; box-shadow:0 18px 44px #62203920; background:#fbe7ee; }
+.bb-story-caption { position:absolute; right:12px; bottom:12px; padding:5px 9px; color:white; background:#261d32d9; border-radius:6px; font-size:11px; }
+.bb-story-photo img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
+.bb-story-copy .button { margin-top:24px; min-height:48px; font-size:14px; background:linear-gradient(110deg,#ad1446,#cf3d3f); border-radius:11px; }
+.bb-blood-card:nth-child(2n).bb-reveal-in { animation-delay: .08s; }
+.bb-blood-card:nth-child(4n).bb-reveal-in { animation-delay: .16s; }
+@media(max-width:760px) {
+  .bb-blood-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .bb-story-section { grid-template-columns:1fr; }
+  .bb-blood-card { min-height:130px; padding:14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .bb-ecg path, .bb-blood-card.bb-reveal-in, .bb-story-copy.bb-reveal-in, .bb-story-photo.bb-reveal-in { animation:none!important; }
+  .hero-art .art-circle, .bb-blood-card, .bb-group-action svg { transform:none!important; transition:none!important; }
+}
+
+@media(max-width:620px) { .bb-ecg { bottom:8px; width:44%; } .hero-art .art-caption { display:none; } }

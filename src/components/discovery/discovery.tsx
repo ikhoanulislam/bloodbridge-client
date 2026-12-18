@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { ConfirmDonation } from "./confirm-dialog";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { apiRequest, ApiError } from "@/lib/api-client";
@@ -50,7 +50,8 @@ export function PublicRequests(){
   return <Shell active="requests"><Hero title="Someone needs your help." description="Browse open blood donation requests and connect with a patient in need."><Link className="bd-primary" href="/dashboard/create-donation-request">Create a request</Link></Hero><main className="bd-container bd-main"><div className="bd-heading"><div><h2>Open donation requests</h2><p>{data?data.total+" pending requests":"Find a request in your community."}</p></div><Link href="/search-donors">Find a donor →</Link></div><Feedback loading={loading} error={error} retry={retry}/>{data&&(!data.items.length?<Empty title="No open requests" text="New pending requests will appear here."><Link className="bd-outline" href="/dashboard/create-donation-request">Create a request</Link></Empty>:<><div className="bd-grid">{data.items.map(r=><article key={r.id} className="bd-card"><div className="bd-card-top"><span className="bd-blood">{r.bloodGroup}</span><Pill status={r.status}/></div><h3>{r.recipientName}</h3><p className="bd-muted">{r.hospitalName}</p><dl><div><dt>Location</dt><dd>{r.upazila}, {r.district}</dd></div><div><dt>Date</dt><dd>{r.donationDate}</dd></div><div><dt>Time (Bangladesh)</dt><dd>{r.donationTime}</dd></div></dl><Link className="bd-card-link" href={"/donation-requests/"+r.id}>View request <span>→</span></Link></article>)}</div><Pager page={page} pages={data.pages} onChange={setPage}/></>)}</main></Shell>;
 }
 export function DonorSearch(){
-  const [draft,setDraft]=useState<Filters>(empty),[filters,setFilters]=useState<Filters|null>(null),[page,setPage]=useState(1);
+  const requestedGroup = useSearchParams().get("bloodGroup") ?? "";
+  const [draft,setDraft]=useState<Filters>(()=>({...empty,bloodGroup:groups.includes(requestedGroup)?requestedGroup:""})),[filters,setFilters]=useState<Filters|null>(null),[page,setPage]=useState(1);
   const divisions=[...locations.data].sort((a,b)=>a.name.en.localeCompare(b.name.en));
   const districts=[...(divisions.find(d=>d.name.en===draft.division)?.district??[])].sort((a,b)=>a.name.en.localeCompare(b.name.en));
   const upazilas=[...(districts.find(d=>d.name.en===draft.district)?.upazila??[])].sort((a,b)=>a.name.en.localeCompare(b.name.en));
