@@ -1,9 +1,13 @@
-import type { NextConfig } from "next";
+﻿import type { NextConfig } from "next";
+
+const backendURL = (
+  process.env.BACKEND_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +15,19 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      fallback: [
+        {
+          source: "/api/:path*",
+          destination: `${backendURL}/api/:path*`,
+        },
+      ],
+    };
   },
 };
 
