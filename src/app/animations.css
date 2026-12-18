@@ -1,0 +1,270 @@
+﻿/* BloodBridge - Motion Design */
+
+@keyframes bb-rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes bb-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bb-scale-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes bb-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+@keyframes bb-heartbeat {
+  0%, 100% { scale: 1; }
+  15% { scale: 1.07; }
+  30% { scale: 1; }
+  45% { scale: 1.04; }
+  65% { scale: 1; }
+}
+
+@keyframes bb-menu {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+    scale: 0.98;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* Navbar */
+
+.announcement {
+  animation: bb-fade 0.5s ease both;
+}
+
+.site-header {
+  animation: bb-fade 0.6s ease both;
+}
+
+.nav-actions details[open] > div {
+  animation: bb-menu 0.22s ease both;
+}
+
+.nav-actions summary > span:last-child {
+  transition: rotate 0.25s ease;
+}
+
+.nav-actions details[open] summary > span:last-child {
+  rotate: 180deg;
+}
+
+/* Hero */
+
+.hero-copy > .eyebrow {
+  animation: bb-rise 0.65s ease backwards;
+}
+
+.hero-copy > h1 {
+  animation: bb-rise 0.8s 0.12s ease backwards;
+}
+
+.hero-description {
+  animation: bb-rise 0.8s 0.24s ease backwards;
+}
+
+.hero-actions {
+  animation: bb-rise 0.8s 0.36s ease backwards;
+}
+
+.hero-note {
+  animation: bb-rise 0.8s 0.48s ease backwards;
+}
+
+.hero-art {
+  animation: bb-scale-in 0.9s 0.2s ease backwards;
+}
+
+.art-drop {
+  animation: bb-heartbeat 2s ease-in-out 2;
+}
+
+.floating-card {
+  animation: bb-float 2s ease-in-out 2;
+}
+
+/* Scroll reveal */
+
+.bb-reveal-in {
+  animation: bb-rise 0.65s ease backwards;
+}
+
+.feature-card:nth-child(2).bb-reveal-in,
+.step-card:nth-child(2).bb-reveal-in {
+  animation-delay: 0.12s;
+}
+
+.feature-card:nth-child(3).bb-reveal-in,
+.step-card:nth-child(3).bb-reveal-in {
+  animation-delay: 0.24s;
+}
+
+/* Interactive elements */
+
+.button,
+.auth-submit,
+.feature-card,
+.step-card,
+.nav-actions summary {
+  transition:
+    translate 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+
+  .button:hover,
+  .auth-submit:hover {
+    translate: 0 -3px;
+    box-shadow: 0 9px 22px rgba(165, 29, 56, 0.15);
+  }
+
+  .feature-card:hover,
+  .step-card:hover {
+    translate: 0 -6px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
+  }
+
+  .nav-actions summary:hover {
+    background-color: rgba(165, 29, 56, 0.05);
+  }
+
+}
+
+.button:active,
+.auth-submit:active {
+  translate: 0 1px;
+}
+
+.button svg,
+.feature-card a svg {
+  transition: translate 0.25s ease;
+}
+
+.button:hover svg,
+.feature-card a:hover svg {
+  translate: 4px 0;
+}
+
+/* Authentication */
+
+.auth-heading {
+  animation: bb-rise 0.7s ease backwards;
+}
+
+.auth-form {
+  animation: bb-rise 0.75s 0.12s ease backwards;
+}
+
+.auth-switch {
+  animation: bb-fade 0.6s 0.3s ease backwards;
+}
+
+.auth-message {
+  animation: bb-rise 0.25s ease backwards;
+}
+
+.auth-form input,
+.auth-form select {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  border-color: #a51d38;
+  box-shadow: 0 0 0 3px rgba(165, 29, 56, 0.08);
+}
+
+/* Dashboard */
+
+.bb-dashboard header {
+  animation: bb-fade 0.45s ease backwards;
+}
+
+.bb-dashboard section > h1 {
+  animation: bb-rise 0.6s ease backwards;
+}
+
+.bb-dashboard section > div {
+  animation: bb-rise 0.7s 0.12s ease backwards;
+}
+
+.bb-dashboard section > div > div {
+  transition: translate 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .bb-dashboard section > div > div:hover {
+    translate: 0 -4px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement,
+  .site-header,
+  .hero-copy > *,
+  .hero-art,
+  .art-drop,
+  .floating-card,
+  .bb-reveal-in,
+  .auth-heading,
+  .auth-form,
+  .auth-switch,
+  .auth-message,
+  .nav-actions details[open] > div,
+  .bb-dashboard header,
+  .bb-dashboard section > * {
+    animation: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+
+  .button,
+  .auth-submit,
+  .feature-card,
+  .step-card,
+  .button svg,
+  .feature-card a svg,
+  .nav-actions summary,
+  .nav-actions summary > span:last-child,
+  .bb-dashboard section > div > div {
+    transition: none !important;
+    translate: none !important;
+  }
+}
