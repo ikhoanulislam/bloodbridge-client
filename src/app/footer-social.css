@@ -1,0 +1,53 @@
+/* BloodBridge social channels â€” demo, not linked to unrelated accounts. */
+.footer {
+  background: radial-gradient(ellipse at 92% 0%, #64253f80, transparent 44%),
+    linear-gradient(120deg, #251a30, #301d34 70%, #432439);
+  color: white;
+}
+.footer .bb-footer-social {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 24px; padding-block: 24px 30px; border-top: 1px solid #ffffff24;
+}
+.bb-footer-social strong { font-size: 16px; font-weight: 750; color: white; }
+.bb-footer-social p { margin: 7px 0 15px; color: #e2cfe0; font-size: 12px; }
+.bb-social-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.bb-social-item {
+  display: inline-flex; align-items: center; gap: 7px; color: #fff; font-size: 11px;
+  padding: 6px 10px 6px 6px; border: 1px solid #ffffff32; border-radius: 12px;
+  background: #ffffff0a; transition: transform .25s, background .25s, border-color .25s;
+}
+.bb-social-item .bb-social-icon {
+  display: grid; place-items: center; width: 31px; height: 31px;
+  flex-shrink: 0; border-radius: 9px; font-size: 17px; font-weight: 800;
+  color: white; box-shadow: 0 4px 12px #0003; background: var(--social-color);
+  transition: transform .25s;
+}
+.bb-social-facebook { --social-color: #176acc; }
+.bb-social-instagram { --social-color: linear-gradient(140deg, #a43bc4, #c82a65, #d46a27); }
+.bb-social-youtube { --social-color: #d4212d; }
+.bb-social-linkedin { --social-color: #0869a4; }
+.bb-social-x { --social-color: #292929; }
+.bb-social-whatsapp { --social-color: #087d69; }
+.bb-social-whatsapp .bb-social-icon { font-size: 11px; }
+.footer .bb-back-top {
+  display: inline-flex; align-items: center; gap: 9px; color: #fff;
+  font-size: 13px; font-weight: 700; white-space: nowrap; padding: 10px 13px;
+  border: 1px solid #ffffff46; background: #ffffff0a; border-radius: 12px;
+}
+.bb-back-top span { font-size: 19px; line-height: 1; transition: translate .2s ease; }
+.footer .bb-back-top:focus-visible { outline: 3px solid #f6a2c0; outline-offset: 3px; }
+@media (hover: hover) {
+  .bb-social-item:hover { transform: translateY(-3px); background: #ffffff19; border-color: #ffffff55; }
+  .bb-social-item:hover .bb-social-icon { transform: rotate(-6deg); }
+  .footer .bb-back-top:hover { background: #ffffff1d; }
+  .bb-back-top:hover span { translate: 0 -3px; }
+}
+@media (max-width: 620px) {
+  .footer .bb-footer-social { flex-direction: column; align-items: flex-start; padding-block: 22px; }
+  .bb-social-list { gap: 8px; }
+  .bb-social-item { padding: 5px 9px 5px 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-social-item, .bb-social-item .bb-social-icon, .bb-back-top span { transition: none; transform: none !important; translate: none !important; }
+  html { scroll-behavior: auto; }
+}

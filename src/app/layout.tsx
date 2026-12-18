@@ -5,6 +5,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 
 import "./globals.css";
 import "./animations.css";
+import "./visual-refresh.css";
 
 import { MotionEffects } from "@/components/animations/motion-effects";
 

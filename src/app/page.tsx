@@ -1,3 +1,4 @@
+import "./footer-social.css";
 import { ContactSection } from "@/components/layout/contact-section";
 import { NavbarLinks } from "@/components/layout/navbar-links";
 import { NavbarActions } from "@/components/layout/navbar-actions";
@@ -34,7 +35,7 @@ const features = [
 
 export default function Home() {
   return (
-    <main>
+    <main id="bb-home-top">
       <div className="announcement">
         <span className="announcement-dot" />
         Be someone&apos;s reason to live. Become a blood donor today.
@@ -168,10 +169,33 @@ export default function Home() {
           <div className="footer-links"><strong>YOUR ACCOUNT</strong><Link href="/register">Become a donor</Link><Link href="/login">Log in</Link><Link href="/dashboard">Dashboard</Link></div>
           <div className="footer-links"><strong>GET IN TOUCH</strong><a href="#contact">Contact us</a><span>Bangladesh</span></div>
         </div>
+        <div className="container bb-footer-social">
+  <div>
+    <strong>Follow BloodBridge</strong>
+    <p>Social media links coming soon (demo).</p>
+    <ul className="bb-social-list" aria-label="Planned social media channels">
+      {[
+        ["Facebook", "f", "facebook"],
+        ["Instagram", "\u25CE", "instagram"],
+        ["YouTube", "\u25B6", "youtube"],
+        ["LinkedIn", "in", "linkedin"],
+        ["X", "X", "x"],
+        ["WhatsApp", "WA", "whatsapp"],
+      ].map(([name, symbol, style]) => (
+        <li key={name} className={"bb-social-item bb-social-" + style}>
+          <span className="bb-social-icon" aria-hidden="true">{symbol}</span>
+          <span>{name}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <a href="#bb-home-top" className="bb-back-top">Back to top <span aria-hidden="true">&#8593;</span></a>
+</div>
         <div className="container footer-bottom"><span>© 2026 BloodBridge. Built with care.</span><span>EVERY DROP COUNTS. <b>♥</b></span></div>
       </footer>
     </main>
   );
 }
+
 
 
