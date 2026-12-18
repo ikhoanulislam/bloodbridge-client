@@ -1,4 +1,7 @@
-﻿import Link from "next/link";
+import { ContactSection } from "@/components/layout/contact-section";
+import { NavbarLinks } from "@/components/layout/navbar-links";
+import { NavbarActions } from "@/components/layout/navbar-actions";
+import Link from "next/link";
 
 function DropIcon({ size = 24 }: { size?: number }) {
   return (
@@ -45,16 +48,9 @@ export default function Home() {
             <span>blood<span className="brand-light">bridge</span><small>DONATE. CONNECT. SAVE.</small></span>
           </Link>
 
-          <div className="nav-links">
-            <Link href="/donation-requests">Find blood</Link>
-            <a href="#how-it-works">How it works</a>
-            <a href="#about">About us</a>
-          </div>
+          <NavbarLinks />
 
-          <div className="nav-actions">
-            <Link href="/login" className="login-link">Log in</Link>
-            <Link href="/register" className="button button-dark button-small">Become a donor <ArrowIcon /></Link>
-          </div>
+          <NavbarActions />
         </nav>
       </header>
 
@@ -158,6 +154,7 @@ export default function Home() {
         <div className="cta-art"><DropIcon size={190} /><span>GIVE<br />HOPE.</span></div>
       </section>
 
+      <ContactSection />
       <footer className="footer">
         <div className="container footer-main">
           <div>
@@ -169,11 +166,12 @@ export default function Home() {
           </div>
           <div className="footer-links"><strong>EXPLORE</strong><Link href="/donation-requests">Donation requests</Link><Link href="/search-donors">Find donors</Link><a href="#how-it-works">How it works</a></div>
           <div className="footer-links"><strong>YOUR ACCOUNT</strong><Link href="/register">Become a donor</Link><Link href="/login">Log in</Link><Link href="/dashboard">Dashboard</Link></div>
-          <div className="footer-links"><strong>GET IN TOUCH</strong><a href="mailto:hello@bloodbridge.example">Contact us</a><span>Bangladesh</span></div>
+          <div className="footer-links"><strong>GET IN TOUCH</strong><a href="#contact">Contact us</a><span>Bangladesh</span></div>
         </div>
         <div className="container footer-bottom"><span>© 2026 BloodBridge. Built with care.</span><span>EVERY DROP COUNTS. <b>♥</b></span></div>
       </footer>
     </main>
   );
 }
+
 

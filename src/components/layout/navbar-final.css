@@ -1,0 +1,4 @@
+.site-header .bb-final-nav{gap:clamp(12px,1.5vw,26px)}
+.site-header .bb-final-nav a{white-space:nowrap}
+@media(max-width:1000px){.site-header .nav{height:auto;min-height:64px;flex-wrap:wrap;gap:12px;padding-block:12px}.site-header .bb-final-nav{display:flex!important;order:3;flex-basis:100%;flex-wrap:wrap;gap:12px 18px;justify-content:center;padding:5px 0;font-size:13px}}
+@media(max-width:480px){.site-header .nav-actions{gap:5px}.site-header .nav-actions .button-small{padding:7px 9px;font-size:11px}.site-header .bb-final-nav{justify-content:flex-start;gap:8px 15px}}
