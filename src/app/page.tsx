@@ -4,6 +4,7 @@ import { NavbarLinks } from "@/components/layout/navbar-links";
 import { NavbarActions } from "@/components/layout/navbar-actions";
 import Link from "next/link";
 import { LiveImpact } from "@/components/community/live-impact";
+import { CommunityFeed } from "@/components/community/community-feed";
 import Image from "next/image";
 import "./phase-two.css";
 import "./community-gallery.css";
@@ -136,6 +137,7 @@ export default function Home() {
   </div>
 </section>
       <LiveImpact />
+      <CommunityFeed />
 
       <section className="section container" id="about">
         <div className="section-heading">

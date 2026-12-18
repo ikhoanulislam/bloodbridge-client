@@ -9,6 +9,7 @@ import locations from "@/data/bangladesh-locations.json";
 import { AccountAvatar, AvatarEditor } from "./avatar-client";
 import { ContactInbox } from "./contact-inbox";
 import "./workspace.css";
+import { SpotlightSettings } from "@/components/community/spotlight-settings";
 
 type Role = "donor" | "volunteer" | "admin";
 type Status = "pending" | "inprogress" | "done" | "canceled";
@@ -135,7 +136,7 @@ export default function Workspace({view}:{view:View}){
   return <div className="bb-workspace"><aside className={"bb-sidebar"+(menu?" bb-menu-open":"")}><Link className="bb-brand" href="/"><span>♥</span>blood<b>bridge</b></Link><nav aria-label="Dashboard navigation">{allowed.map(l=><Link key={l.view} className={l.view===view?"bb-active":""} href={l.href} onClick={()=>setMenu(false)}><i>{l.symbol}</i>{l.label}</Link>)}<Link href="/funding"><i>$</i>Funding</Link><Link href="/funding/history"><i>☷</i>Funding history</Link></nav><div className="bb-side-bottom"><Link href="/">← Home</Link><button disabled={busy} onClick={()=>void logout()}>{busy?"Signing out…":"Sign out"}</button></div></aside>
     <div className="bb-main"><header className="bb-top"><div><button className="bb-menu-button" onClick={()=>setMenu(p=>!p)} aria-expanded={menu} aria-label="Toggle navigation">☰</button><span>Dashboard / {current?.label??"Restricted"}</span></div><Link href="/dashboard/profile" className="bb-account"><AccountAvatar key={user.image??user.id} name={user.name} image={user.image}/><div><strong>{user.name}</strong><small>{user.role}</small></div></Link></header>
       <main className="bb-content">{error&&<p className="bb-error" role="alert">{error}</p>}{!current?<div className="bb-panel"><h1>Access restricted</h1><p>Your account does not have permission to access this page.</p><Link href="/dashboard">Back to dashboard</Link></div>:<><div className="bb-page-title"><h1>{view==="overview"?"Dashboard":current.label}</h1></div>{view==="overview"&&<Overview user={user}/>}
-      {view==="profile"&&<Profile user={user} onSaved={()=>load()}/>}
+      {view==="profile"&&<><Profile user={user} onSaved={()=>load()}/>{user.role==="donor"&&<SpotlightSettings key={user.id}/>}</>}
       {view==="create"&&<RequestForm initial={blank} requester={user} onSave={async v=>{await apiRequest("/api/requests",json("POST",v));router.push("/dashboard/my-donation-requests");}}/>}
       {view==="mine"&&<Requests user={user} mode="mine"/>}
       {view==="manage"&&<Requests user={user} mode="manage"/>}
