@@ -6,6 +6,11 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./animations.css";
 import "./visual-refresh.css";
+import "./theme.css";
+import "./motion-experience.css";
+import "./mobile-refinement.css";
+import { MotionExperience } from "./motion-experience";
+import { ThemeSwitch } from "./theme-switch";
 
 import { MotionEffects } from "@/components/animations/motion-effects";
 
@@ -36,16 +41,19 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en" suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{__html: "(function(){var p='system';try{p=localStorage.getItem('bloodbridge-theme')||'system'}catch(e){};if(p!=='dark'&&p!=='light')p='system';document.documentElement.dataset.bbTheme=(p==='dark'||(p==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'})();"}} />
+      </head>
       <body className="min-h-full">
         <Suspense fallback={null}>
           <MotionEffects />
         </Suspense>
 
         {children}
-      <ChatAssistant /></body>
+      <ThemeSwitch /><MotionExperience /><ChatAssistant /></body>
     </html>
   );
 }

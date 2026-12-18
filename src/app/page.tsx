@@ -2,9 +2,11 @@ import "./footer-social.css";
 import { ContactSection } from "@/components/layout/contact-section";
 import { NavbarLinks } from "@/components/layout/navbar-links";
 import { NavbarActions } from "@/components/layout/navbar-actions";
+import { MobileNavigation } from "./mobile-navigation";
 import Link from "next/link";
 import { LiveImpact } from "@/components/community/live-impact";
 import { CommunityFeed } from "@/components/community/community-feed";
+import { PremiumMotion } from "@/components/animations/premium-motion";
 import Image from "next/image";
 import "./phase-two.css";
 import "./community-gallery.css";
@@ -54,9 +56,9 @@ export default function Home() {
             <span>blood<span className="brand-light">bridge</span><small>DONATE. CONNECT. SAVE.</small></span>
           </Link>
 
-          <NavbarLinks />
+          <MobileNavigation><NavbarLinks />
 
-          <NavbarActions />
+          <NavbarActions /></MobileNavigation>
         </nav>
       </header>
 
@@ -82,6 +84,7 @@ export default function Home() {
           </div>
 
           <div className="hero-art" aria-label="Blood donation illustration">
+            <PremiumMotion />
             <div className="art-orbit orbit-one" />
             <div className="art-orbit orbit-two" />
             <div className="art-circle">
