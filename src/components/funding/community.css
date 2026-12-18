@@ -1,0 +1,8 @@
+.bf-community-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.bf-community-head p{margin-top:5px}
+.bf-community-head .bf-primary{cursor:pointer;white-space:nowrap}
+.bf-give-form{background:#fcf8f8;border:1px solid #ead8dd;border-radius:12px;padding:18px;display:grid;gap:16px;animation:bf-enter .3s ease both}
+.bf-give-form>.bf-card{width:100%;max-width:none;margin:0;box-shadow:none}
+.bf-empty-community{padding:22px 10px;text-align:center}
+.bf-community-head button:focus-visible,.bf-give-form button:focus-visible{outline:3px solid #bc5970;outline-offset:3px}
+@media(max-width:580px){.bf-community-head .bf-primary{width:100%}.bf-give-form{padding:12px}.bf-give-form>.bf-card{padding:15px}}
