@@ -1,0 +1,99 @@
+/* BloodBridge - focused, finite motion, scoped to the homepage. */
+#bb-home-top .hero::before {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at var(--bb-hero-x,80%) var(--bb-hero-y,35%),#ffffff8c 0%,#ffc7db3b 27%,transparent 59%);
+  animation:bb-premium-wash 3.8s ease-out both;
+}
+#bb-home-top .hero-grid { pointer-events:none; }
+#bb-home-top .hero-art .art-circle::after {
+  content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid #fff9;
+  box-shadow:0 0 30px #ef6b9633,inset 0 0 18px #ffe9f477;pointer-events:none;
+  animation:bb-premium-ring 2s ease-out 2;
+}
+#bb-home-top .hero .art-drop {
+  position:relative;
+  background:radial-gradient(circle at 27% 18%,#ff9aa9 0%,#e94368 26%,#b91f54 58%,#810d3c 95%);
+  box-shadow:0 24px 46px #9a114c59,inset 0 3px 9px #ffffff75,inset -10px -15px 26px #650a383b,0 0 35px #f16c963b;
+}
+#bb-home-top .hero .art-drop::after {
+  content:"";position:absolute;width:36%;height:19%;top:12%;left:15%;border-radius:50%;
+  background:radial-gradient(ellipse,#ffffff70,transparent 73%);pointer-events:none;transform:rotate(-25deg);
+}
+#bb-home-top .hero .floating-card {
+  background:linear-gradient(145deg,#fffffffa,#fff4f9eb);border-color:#fff;
+  box-shadow:0 16px 44px #80164125,0 1px 0 #fff inset;
+}
+#bb-home-top .hero .card-bottom { background:linear-gradient(145deg,#fffffffa,#effbf5ef); }
+#bb-home-top .bb-premium-particles {
+  position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible;
+}
+#bb-home-top .bb-particle {
+  position:absolute;display:grid;place-items:center;line-height:1;color:#b51e4e;
+  opacity:.8;animation:bb-premium-particle 3.7s ease-in-out both;
+  text-shadow:0 3px 12px #b3274a24;
+}
+#bb-home-top .bb-particle-heart { left:19%;top:22%;font-size:30px;color:#d64673;rotate:-16deg;animation-delay:.1s; }
+#bb-home-top .bb-particle-star { left:74%;top:17%;font-size:25px;color:#fff;filter:drop-shadow(0 0 3px #d083a5);animation-delay:.3s; }
+#bb-home-top .bb-particle-cross { left:90%;top:44%;font-size:25px;font-weight:500;color:#087d76;rotate:15deg;animation-delay:.25s; }
+#bb-home-top .bb-particle-dot { left:11%;top:62%;width:11px;height:11px;border-radius:50%;background:#e9a2b8;box-shadow:0 0 0 5px #ffffff4d; }
+#bb-home-top .bb-particle-mini { left:33%;top:78%;font-size:25px;color:#087d76;rotate:-15deg;animation-delay:.15s; }
+#bb-home-top .bb-particle-spark { left:74%;top:80%;font-size:21px;color:#8c5cc5;animation-delay:.35s; }
+#bb-home-top .cta-section { background:radial-gradient(ellipse at 90% 10%,#ea777e75,transparent 57%),linear-gradient(118deg,#721134,#b51c46 62%,#a5414a); }
+#bb-home-top .cta-section::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 20%,#fff1 45%,transparent 64%);
+  transform:translateX(-100%);animation:bb-premium-cta 3.9s .4s ease-out both;
+}
+#bb-home-top :is(.bb-blood-card,.feature-card,.step-card,.bb-community-card,.bb-impact-metric,.bb-feed-request,.bb-feed-donor):focus-within {
+  box-shadow:0 10px 25px #8c285322;
+}
+@media (hover:hover) and (pointer:fine) and (min-width:761px) and (prefers-reduced-motion:no-preference) {
+  #bb-home-top .hero .floating-card.card-top {
+    transform:translate3d(calc(var(--bb-art-x,0px)*-1),calc(var(--bb-art-y,0px)*-1 + var(--bb-art-scroll,0px)),0);
+    transition:transform .2s ease-out;
+  }
+  #bb-home-top .hero .floating-card.card-bottom {
+    transform:translate3d(var(--bb-art-x,0px),calc(var(--bb-art-y,0px) + var(--bb-art-scroll,0px)),0);
+    transition:transform .2s ease-out;
+  }
+  #bb-home-top .bb-premium-particles {
+    transform:translate3d(var(--bb-art-x,0px),calc(var(--bb-art-y,0px) + var(--bb-art-scroll,0px)),0);
+    transition:transform .22s ease-out;
+  }
+  #bb-home-top :is(.bb-blood-card,.feature-card,.step-card,.bb-community-card,.bb-impact-metric,.bb-feed-request,.bb-feed-donor) {
+    transition:transform .2s ease-out,box-shadow .25s,translate .2s,border-color .2s;
+  }
+  #bb-home-top :is(.bb-blood-card,.feature-card,.step-card,.bb-community-card,.bb-impact-metric,.bb-feed-request,.bb-feed-donor).bb-premium-hover {
+    transform:perspective(900px) rotateX(var(--bb-rx,0deg)) rotateY(var(--bb-ry,0deg)) translateY(-3px);
+    box-shadow:0 15px 38px #8c285322;
+    position:relative;z-index:2;
+  }
+  #bb-home-top :is(.hero-actions,.cta-section) .button { position:relative;isolation:isolate;overflow:hidden; }
+  #bb-home-top :is(.hero-actions,.cta-section) .button::before {
+    content:"";position:absolute;inset:0;z-index:-1;opacity:0;pointer-events:none;
+    background:radial-gradient(circle at var(--bb-px,50%) var(--bb-py,50%),#ffffff55,transparent 65%);
+    transition:opacity .18s;
+  }
+  #bb-home-top :is(.hero-actions,.cta-section) .button.bb-premium-hover::before { opacity:1; }
+  #bb-home-top :is(.hero-actions,.cta-section) .button.bb-premium-hover svg {
+    translate:var(--bb-mx,0px) var(--bb-my,0px);
+  }
+}
+@keyframes bb-premium-wash { from{opacity:.25} 45%{opacity:1} to{opacity:.65} }
+@keyframes bb-premium-ring { 0%{scale:.96;opacity:.9} 100%{scale:1.10;opacity:.2} }
+@keyframes bb-premium-particle { 0%{translate:0 0;opacity:.6} 35%{translate:0 -11px;opacity:.95} 70%{translate:3px 3px;opacity:.72} 100%{translate:0 0;opacity:.8} }
+@keyframes bb-premium-cta { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+@media(max-width:760px) {
+  #bb-home-top .bb-premium-particles{opacity:.7}
+  #bb-home-top .bb-particle{animation:none!important}
+  #bb-home-top .bb-particle-heart{font-size:19px;left:13%;top:27%}
+  #bb-home-top .bb-particle-star{font-size:18px}
+  #bb-home-top .bb-particle-mini,#bb-home-top .bb-particle-spark{display:none}
+  #bb-home-top .hero-art .art-circle::after,#bb-home-top .hero::before,#bb-home-top .cta-section::after{animation:none!important}
+  #bb-home-top .cta-section::after{display:none}
+}
+@media(prefers-reduced-motion:reduce) {
+  #bb-home-top .hero::before,#bb-home-top .hero-art .art-circle::after,#bb-home-top .bb-particle,#bb-home-top .cta-section::after{animation:none!important}
+  #bb-home-top .cta-section::after{display:none}
+  #bb-home-top .bb-premium-particles{transform:none!important;transition:none!important}
+}

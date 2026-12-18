@@ -1,0 +1,76 @@
+/* BloodBridge global motion upgrade. Decorative loops are intentionally gentle. */
+.bb-motion-toggle{position:fixed;right:150px;bottom:88px;width:40px;height:40px;display:grid;place-items:center;border:1px solid #e8d9e2;background:#fff;color:#a51d48;box-shadow:0 5px 18px #35243b18;border-radius:50%;cursor:pointer;z-index:900;padding:0}
+.bb-motion-toggle:focus-visible{outline:2px solid #b72053;outline-offset:3px}
+.bb-motion-toggle:disabled{opacity:.65;cursor:default}
+html[data-bb-theme="dark"] .bb-motion-toggle{color:#ff9bb9;background:#2c2334;border-color:#65516c}
+.bb-motion-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:600px){.bb-motion-toggle{right:126px;bottom:80px;width:38px;height:38px}}
+@keyframes bb-global-rise{from{opacity:.22;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes bb-global-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes bb-global-pulse{0%,100%{scale:1}18%{scale:1.055}34%{scale:1}49%{scale:1.035}68%{scale:1}}
+@keyframes bb-global-orbit{0%,100%{scale:1;opacity:.48}50%{scale:1.07;opacity:.85}}
+@keyframes bb-global-particles{0%,100%{translate:0 0;opacity:.6}50%{translate:3px -9px;opacity:.95}}
+@keyframes bb-global-ambient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes bb-global-glow{0%,100%{opacity:.22}50%{opacity:.6}}
+@keyframes bb-global-sheen{0%,30%{transform:translateX(-105%)}85%,100%{transform:translateX(105%)}}
+@keyframes bb-global-ecg{0%{stroke-dashoffset:240}75%,100%{stroke-dashoffset:0}}
+@keyframes bb-global-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-bb-motion="paused"]) .bb-motion-enter{animation:bb-global-rise .63s cubic-bezier(.17,.72,.25,1) backwards}
+ html:not([data-bb-motion="paused"]) .bb-reveal-in{animation-duration:.7s}
+ html:not([data-bb-motion="paused"]) .hero .art-drop{animation:bb-global-pulse 3.4s ease-in-out infinite!important}
+ html:not([data-bb-motion="paused"]) #bb-home-top .hero-art .art-circle{animation:bb-global-float 5s ease-in-out infinite!important}
+ html:not([data-bb-motion="paused"]) #bb-home-top .hero-art .art-circle::after{animation:bb-global-orbit 4.5s ease-in-out infinite!important}
+ html:not([data-bb-motion="paused"]) .hero .art-orbit{animation:bb-global-orbit 6.5s ease-in-out infinite!important}
+ html:not([data-bb-motion="paused"]) .hero .orbit-two{animation-delay:-2.5s!important}
+ html:not([data-bb-motion="paused"]) #bb-home-top .hero .floating-card{animation:bb-global-float 5s ease-in-out infinite!important}
+ html:not([data-bb-motion="paused"]) #bb-home-top .hero .card-bottom{animation-delay:-2.1s!important}
+ html:not([data-bb-motion="paused"]) #bb-home-top .bb-particle{animation:bb-global-particles 5.2s ease-in-out infinite!important}
+ html:not([data-bb-motion="paused"]) #bb-home-top .bb-particle:nth-child(2n){animation-delay:-2.4s!important}
+ html:not([data-bb-motion="paused"]) #bb-home-top .hero::before{animation:bb-global-glow 8s ease-in-out infinite!important}
+ html:not([data-bb-motion="paused"]) #bb-home-top .bb-ecg path{stroke-dasharray:240;animation:bb-global-ecg 4s linear infinite!important}
+ html:not([data-bb-motion="paused"]) #bb-home-top .cta-section::after{animation:bb-global-sheen 10s ease-in-out infinite!important}
+ html:not([data-bb-motion="paused"]) :is(.cta-art,.bb-community-sticker,.bb-feed-invite-heart){animation:bb-global-float 5.5s ease-in-out infinite!important}
+ html:not([data-bb-motion="paused"]) :is(.hero,.how-section,.bb-live-impact,.bb-community-feed){background-size:125% 125%;animation:bb-global-ambient 15s ease-in-out infinite}
+ html[data-bb-theme="dark"]:not([data-bb-motion="paused"]) :is(.hero,.how-section,.bb-live-impact,.bb-community-feed){background-size:125% 125%;animation:bb-global-ambient 15s ease-in-out infinite}
+ html:not([data-bb-motion="paused"]) :is(.auth-page .auth-illustration-drop,.auth-page .auth-illustration-drop svg,.bb-workspace .bb-welcome .bb-orbit span,.bb-p7-heart,.bf-heart,.bd-art span){animation:bb-global-pulse 3.5s ease-in-out infinite!important}
+ html:not([data-bb-motion="paused"]) :is(.auth-page .auth-illustration-ring,.bb-p7-orbit){animation:bb-global-orbit 5.4s ease-in-out infinite!important}
+ html:not([data-bb-motion="paused"]) :is(.bb-p7-orbit-two,.auth-illustration-ring:nth-child(2)){animation-delay:-2.2s!important}
+ html:not([data-bb-motion="paused"]) :is(.bb-p7-welcome,.bb-welcome,.bf-hero,.bd-hero,.auth-visual){background-size:130% 130%;animation:bb-global-ambient 12s ease-in-out infinite}
+ html:not([data-bb-motion="paused"]) .bb-p7-track>span{animation:bb-global-bar .9s ease-out both}
+ html:not([data-bb-motion="paused"]) .bb-p7-donut{animation:bb-global-rise .75s ease-out both}
+ html:not([data-bb-motion="paused"]) :is(.bb-blood-card,.feature-card,.step-card,.bb-community-card,.bb-impact-metric,.bb-feed-rail>article,.bb-p7-metric,.bb-p7-action,.bb-stat,.bd-card,.bf-summary>div){transition:transform .25s ease,translate .25s ease,box-shadow .25s ease,border-color .2s ease}
+ html:not([data-bb-motion="paused"]) :is(.button,.bb-primary,.bd-primary,.bf-primary,.auth-submit,.bbc-launch){transition:translate .2s ease,box-shadow .25s ease,background-color .2s ease}
+ html:not([data-bb-motion="paused"]) :is(.button,.bb-primary,.bd-primary,.bf-primary,.auth-submit,.bbc-launch):active{translate:0 2px}
+ html:not([data-bb-motion="paused"]) :is(.bb-story-photo img,.bb-community-img img){transition:scale .65s cubic-bezier(.15,.75,.25,1)}
+ @media(hover:hover) and (pointer:fine){
+  html:not([data-bb-motion="paused"]) :is(.bb-blood-card,.feature-card,.step-card,.bb-community-card,.bb-impact-metric,.bb-feed-rail>article,.bb-p7-metric,.bb-p7-action,.bb-stat,.bd-card,.bf-summary>div):hover{translate:0 -4px;box-shadow:0 13px 30px #a5275126}
+  html:not([data-bb-motion="paused"]) :is(.bb-story-photo,.bb-community-img):hover img{scale:1.045}
+  html:not([data-bb-motion="paused"]) :is(.button,.bb-primary,.bd-primary,.bf-primary,.auth-submit,.bbc-launch):hover{translate:0 -2px;box-shadow:0 7px 18px #a527512b}
+ }
+ @media(max-width:760px){
+  html:not([data-bb-motion="paused"]) #bb-home-top .hero-art .art-circle{animation-duration:6s!important}
+  html:not([data-bb-motion="paused"]) #bb-home-top .hero .floating-card{animation-duration:6s!important}
+  html:not([data-bb-motion="paused"]) #bb-home-top .bb-particle{animation-duration:7s!important}
+ }
+}
+/* Pause all decoration, not feedback spinners. Never leave an entrance hidden. */
+html[data-bb-motion="paused"] body :is(.hero,.hero-copy>*,.hero-art,.art-drop,.art-circle,.art-orbit,.floating-card,.bb-particle,.bb-ecg path,.cta-section,.cta-art,.bb-community-sticker,.bb-feed-invite-heart,.how-section,.bb-live-impact,.bb-community-feed,.bb-p7-welcome,.bb-welcome,.bf-hero,.bd-hero,.auth-visual,.auth-illustration-drop,.auth-illustration-drop svg,.auth-illustration-ring,.bb-p7-heart,.bb-p7-orbit,.bb-orbit span,.bf-heart,.bd-art span,.bb-reveal-in,.bb-motion-enter,.bb-p7-metric,.bb-stat,.bb-p7-donut,.bb-p7-track>span,.auth-heading,.auth-form,.auth-switch,.bbc-panel,.bf-card,.announcement,.site-header){animation:none!important;transition:none!important;translate:none!important;scale:none!important}
+html[data-bb-motion="paused"] body :is(.hero,.art-circle,.cta-section,.bb-orbit,.bd-art)::before,
+html[data-bb-motion="paused"] body :is(.hero,.art-circle,.cta-section,.bb-orbit,.bd-art)::after{animation:none!important}
+html[data-bb-motion="paused"] body :is(.bb-premium-hover,.hero-art,.floating-card,.bb-premium-particles){transform:none!important}
+@media(prefers-reduced-motion:reduce){
+ html body :is(.bb-motion-enter,.bb-community-sticker,.bb-particle,.bb-feed-invite-heart,.bb-p7-orbit,.bb-p7-heart,.bf-heart,.bd-art span){animation:none!important;translate:none!important;scale:none!important}
+}
+
+/* Match the existing dark theme even when Phase 6 has higher-specificity card rules. */
+html[data-bb-theme="dark"] #bb-home-top .hero .floating-card{background:#30263b;border-color:#594260}
+html[data-bb-theme="dark"] .bb-p7-chart-row>div:first-child{color:#c1b4cc}
+html[data-bb-theme="dark"] .bb-p7-chart-row strong{color:#f4eef7}
+html[data-bb-theme="dark"] #bb-home-top .hero::before{background:radial-gradient(ellipse at 80% 35%,#bf56713b,transparent 65%)}
+
+/* Fallback particles when the optional Phase 6 component is absent. */
+#bb-home-top .hero-art:not(:has(.bb-premium-particles))::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at 18% 27%,#dc608b 0 4px,transparent 5px),radial-gradient(circle at 77% 19%,#9d8fea 0 3px,transparent 4px),radial-gradient(circle at 88% 54%,#45b7a5 0 4px,transparent 5px),radial-gradient(circle at 26% 79%,#ed9e94 0 3px,transparent 4px)}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-bb-motion="paused"]) #bb-home-top .hero-art:not(:has(.bb-premium-particles))::after{animation:bb-global-particles 5.5s ease-in-out infinite}
+}
