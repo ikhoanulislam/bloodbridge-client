@@ -1,6 +1,12 @@
-﻿import type { Metadata } from "next";
+import { ChatAssistant } from "@/components/chat/chat-assistant";
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
+
 import "./globals.css";
+import "./animations.css";
+
+import { MotionEffects } from "@/components/animations/motion-effects";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,8 +34,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full">{children}</body>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full">
+        <Suspense fallback={null}>
+          <MotionEffects />
+        </Suspense>
+
+        {children}
+      <ChatAssistant /></body>
     </html>
   );
 }
