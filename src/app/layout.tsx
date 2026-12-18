@@ -1,3 +1,5 @@
+import { Toaster } from "sonner";
+import "./final-polish.css";
 import { ChatAssistant } from "@/components/chat/chat-assistant";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -53,7 +55,7 @@ export default function RootLayout({
         </Suspense>
 
         {children}
-      <ThemeSwitch /><MotionExperience /><ChatAssistant /></body>
+      <ThemeSwitch /><MotionExperience /><ChatAssistant /><Toaster position="top-center" closeButton toastOptions={{className:"bb-final-toast"}} /></body>
     </html>
   );
 }

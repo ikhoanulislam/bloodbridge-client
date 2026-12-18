@@ -1,4 +1,5 @@
 "use client";
+import { LoadingSkeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
 import {useEffect,useState,type ReactNode} from "react";
 import {apiRequest,ApiError} from "@/lib/api-client";
@@ -20,7 +21,7 @@ export function CommunityFunding({children,canceled=false}:{children:ReactNode;c
       .finally(()=>{if(!controller.signal.aborted)setLoading(false);});
     return()=>controller.abort();
   },[page,retry]);
-  if(loading)return <section className="bf-card bf-wide" role="status"><p>Loading community funding…</p></section>;
+  if(loading)return <section className="bf-card bf-wide"><LoadingSkeleton label="Loading community funding" /></section>;
   if(error||!data)return <section className="bf-card bf-wide"><h1>{unauthorized?"Sign in to view funding":"Funding unavailable"}</h1><p role="alert" className="bf-error">{error||"No response received."}</p>{unauthorized?<Link href="/login" className="bf-primary">Sign in</Link>:<button type="button" onClick={()=>setRetry(n=>n+1)}>Try again</button>}</section>;
   return <>
     <section className="bf-hero"><div><span className="bf-test">TEST MODE · NO REAL CHARGES</span><h1>Community funding</h1><p>Support BloodBridge through educational test contributions. Verified test payments are listed for signed-in members.</p></div><div aria-hidden="true" className="bf-heart">♥</div></section>

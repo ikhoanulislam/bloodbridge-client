@@ -1,5 +1,6 @@
 "use client";
 
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { apiRequest } from "@/lib/api-client";
@@ -8,7 +9,7 @@ import { AnimatedMetric } from "@/app/motion-experience";
 type Role = "donor" | "volunteer" | "admin";
 type Status = "pending" | "inprogress" | "done" | "canceled";
 type Person = { name: string; role: Role; bloodGroup: string; district: string };
-type Stats = Record<Status, number> & { total: number; donorCount?: number; fundingTotal?: number };
+type Stats = Record<Status, number> & { total: number; donorCount?: number; fundingTotal?: number; trends?: {_id:string;count:number}[] };
 type Glyph = "requests" | "clock" | "progress" | "check" | "cancel" | "heart" | "funding" | "users" | "mail" | "profile" | "plus" | "arrow" | "refresh" | "drop";
 const statuses: {id: Status; label: string; color: string; icon: Glyph}[] = [
   { id: "pending", label: "Pending", color: "#d49a28", icon: "clock" },
@@ -80,6 +81,19 @@ const actions: Record<Role, Action[]> = {
 };
 const roleNames: Record<Role,string> = { donor:"Donor", volunteer:"Volunteer", admin:"Admin" };
 
+function ActivityChart({trends}:{trends:NonNullable<Stats["trends"]>}) {
+  const [period,setPeriod]=useState<"Daily"|"Weekly"|"Monthly">("Daily");
+  const today = new Date(new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"})+"T00:00:00Z");
+  const data = Array.from({length:period==="Monthly"?12:period==="Weekly"?8:7},(_,i)=>{
+    const n=(period==="Monthly"?11:period==="Weekly"?7:6)-i;
+    const end=new Date(today), start=new Date(today);
+    if(period==="Monthly"){start.setUTCDate(1);start.setUTCMonth(start.getUTCMonth()-n);end.setTime(start.getTime());end.setUTCMonth(end.getUTCMonth()+1);end.setUTCDate(0);}
+    else {end.setUTCDate(end.getUTCDate()-n*(period==="Weekly"?7:1));start.setTime(end.getTime());if(period==="Weekly")start.setUTCDate(start.getUTCDate()-6);}
+    const a=start.toISOString().slice(0,10),b=end.toISOString().slice(0,10);
+    return {label:period==="Monthly"?a.slice(0,7):a.slice(5),requests:trends.filter(t=>t._id>=a&&t._id<=b).reduce((sum,t)=>sum+t.count,0)};
+  });
+  return <section className="bb-panel bb-p7-chart-panel"><h2>Request activity</h2><p>Requests created, Bangladesh time</p><label>Period <select value={period} onChange={e=>setPeriod(e.target.value as typeof period)}>{["Daily","Weekly","Monthly"].map(p=><option key={p}>{p}</option>)}</select></label><div style={{width:"100%",height:260,minWidth:0}}><ResponsiveContainer width="100%" height="100%"><BarChart data={data}><XAxis dataKey="label" tick={{fontSize:10}}/><YAxis allowDecimals={false}/><Tooltip contentStyle={{color:"#111",background:"#fff"}}/><Bar dataKey="requests" fill="#dc2626" radius={[4,4,0,0]} isAnimationActive={false}/></BarChart></ResponsiveContainer></div></section>;
+}
 export function PremiumOverview({user}: {user:Person}) {
   const [stats,setStats] = useState<Stats|null>(null);
   const [loading,setLoading] = useState(true);
@@ -146,6 +160,7 @@ export function PremiumOverview({user}: {user:Person}) {
         </article>)}
       </div>
     </section>
+    {stats?.trends && <ActivityChart trends={stats.trends}/>}
     <div className="bb-p7-insights">
       <section className="bb-panel bb-p7-chart-panel" aria-labelledby="bb-p7-chart-title">
         <div className="bb-p7-section-title"><div><h2 id="bb-p7-chart-title">Request status</h2><p>{user.role==="donor"?"Your donation requests":"All community requests"}</p></div></div>

@@ -1,5 +1,6 @@
-﻿"use client";
+"use client";
 
+import { animate } from "motion";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 const KEY = "bloodbridge-motion";
@@ -59,19 +60,13 @@ export function MotionExperience() {
   useEffect(() => {
     if (isPaused || !("IntersectionObserver" in window)) return;
     const observed = new WeakSet<Element>();
+    const running = new Set<ReturnType<typeof animate>>();
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.animate(
-  [
-    { opacity: 0.22, translate: "0 16px" },
-    { opacity: 1, translate: "0 0" }
-  ],
-  {
-    duration: 630,
-    easing: "cubic-bezier(.17,.72,.25,1)"
-  }
-);
+          const animation = animate(entry.target, { opacity: [0.22, 1], y: [16, 0] }, { duration: 0.63, ease: [0.17, 0.72, 0.25, 1] });
+          running.add(animation);
+          void animation.then(() => { running.delete(animation); });
           observer.unobserve(entry.target);
         }
       }
@@ -93,6 +88,8 @@ export function MotionExperience() {
     mutations.observe(document.body, {childList:true, subtree:true});
     return () => {
       observer.disconnect();
+      for (const animation of running) animation.complete();
+      running.clear();
       mutations.disconnect();
       if (pending) window.cancelAnimationFrame(pending);
     };
