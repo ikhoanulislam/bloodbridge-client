@@ -9,8 +9,11 @@ type Community={items:Contribution[];total:number;page:number;pages:number;total
 const money=(n:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n/100);
 export function CommunityFunding({children,canceled=false}:{children:ReactNode;canceled?:boolean}){
   const [page,setPage]=useState(1),[data,setData]=useState<Community|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[unauthorized,setUnauthorized]=useState(false),[retry,setRetry]=useState(0),[giving,setGiving]=useState(canceled);
+  const requestKey=JSON.stringify([page,retry]);
+  const [previousRequestKey,setPreviousRequestKey]=useState(requestKey);
+  if(previousRequestKey!==requestKey){setPreviousRequestKey(requestKey);setLoading(true);setError("");setUnauthorized(false);setData(null);}
   useEffect(()=>{
-    const controller=new AbortController();setLoading(true);setError("");setUnauthorized(false);setData(null);
+    const controller=new AbortController();
     apiRequest<Community>("/api/funding/community?page="+page,{signal:controller.signal})
       .then(result=>{if(!controller.signal.aborted)setData(result);})
       .catch((err:unknown)=>{if(!controller.signal.aborted){setUnauthorized(err instanceof ApiError&&err.status===401);setError(err instanceof Error?err.message:"Unable to load contributions.");}})
