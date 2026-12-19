@@ -73,3 +73,11 @@ This is an educational assignment, not an emergency or clinical service. Test pa
 - eslint-config-next 16.5.2
 - tailwindcss 4.3.3
 - typescript ^5
+
+## Additional UI and Analytics Packages
+
+- jspdf: PDF generation
+- jspdf-autotable: PDF table export
+- motion: UI and scroll animations
+- recharts: Dashboard charts and analytics
+- sonner: Toast notifications
