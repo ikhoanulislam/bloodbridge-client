@@ -1,5 +1,11 @@
 ﻿@import "tailwindcss";
 
+@plugin "daisyui" {
+  themes: false;
+  prefix: dui-;
+  include: skeleton;
+}
+
 :root {
   --background: #faf9f6;
   --foreground: #202124;
@@ -817,3 +823,4 @@ a { color: inherit; text-decoration: none; }
     height: 58px;
   }
 }
+

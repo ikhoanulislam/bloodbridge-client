@@ -81,3 +81,10 @@ This is an educational assignment, not an emergency or clinical service. Test pa
 - motion: UI and scroll animations
 - recharts: Dashboard charts and analytics
 - sonner: Toast notifications
+
+## UI Component Library
+
+- DaisyUI 5.8.3
+- Tailwind CSS 4.3.3
+- DaisyUI skeleton components integrated with the
+  existing BloodBridge design system.
